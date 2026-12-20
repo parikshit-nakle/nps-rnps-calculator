@@ -87,6 +87,76 @@
   .guide-note { background: rgba(15, 23, 42, 0.75); border: 1px dashed var(--accent); border-radius: 8px; padding: 12px 14px; color: var(--muted); font-size: 0.88rem; }
   .guide-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
   .guide-slot { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 14px; color: var(--muted); font-size: 0.85rem; }
+
+  /* ===== v3.6 light sky-blue theme: soft, readable, every card has its own colour ===== */
+  :root { --bg:#c9e7f8; --card:#ffffff; --card-alt:#eef6fc; --border:#b2d0e6;
+          --text:#1e2f43; --muted:#415870;
+          --accent:#1f78ad; --green:#1a7745; --amber:#8a6a12; --purple:#5a3fa0; }
+  body { background: linear-gradient(180deg,#d4ecfb 0%,#c1e2f6 55%,#b3d9f2 100%) fixed; color:var(--text); font-size:16px; }
+  header { border-bottom-color:#9fc4de; }
+  header h1 { color:#17608f; font-size:1.5rem; }
+  header p { color:var(--muted); font-size:0.95rem; }
+  .meta-bar { background:#eaf4fc; border:1px solid #b2d0e6; border-left:4px solid #5aaee0; color:#27425b; font-size:0.95rem; }
+  .version-pill { background:#fff; color:#17608f; border:1px solid #8fbbd9; font-size:0.85rem; }
+
+  .field label { font-size:0.9rem; color:var(--muted); }
+  .field input, .field select { background:#fff; color:var(--text); border:1px solid #a3c3da; font-size:1rem; }
+  .field input:focus, .field select:focus { border-color:var(--c, var(--accent)); box-shadow:0 0 0 3px rgba(31,120,173,.14); }
+  .checkbox-row { font-size:0.95rem; }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-primary:hover { background:#17608f; }
+  .btn-secondary { background:#fff; color:var(--text); border:1px solid #a3c3da; }
+  .btn-secondary:hover { border-color:var(--accent); background:#f2f8fd; }
+  .err-msg { color:#b3261e; font-size:0.85rem; }
+
+  .panel, .kpi { background:var(--fill); border:1px solid var(--edge); border-top:3px solid var(--c); box-shadow:0 1px 4px rgba(30,70,110,.08); }
+  .panel h2 { color:var(--ink); border-bottom:1px solid var(--edge); }
+  .checkbox-row input { accent-color:var(--c); }
+  .grid-inputs .panel:nth-child(1) { --c:#4fbfae; --ink:#166b5f; --fill:#e4f5f2; --edge:#bfe3dc; }
+  .grid-inputs .panel:nth-child(2) { --c:#5aaee0; --ink:#1d6a9c; --fill:#e8f4fc; --edge:#bcd9ee; }
+  .grid-inputs .panel:nth-child(3) { --c:#8097e6; --ink:#3b4ea6; --fill:#e8ecfa; --edge:#c6cff0; }
+  .grid-inputs .panel:nth-child(4) { --c:#a58fe0; --ink:#5a3fa0; --fill:#eee9fa; --edge:#d4c9f0; }
+
+  .kpi-grid .kpi .label { color:var(--ink); font-size:0.9rem; }
+  .kpi-grid .kpi .val { color:var(--ink); }
+  .kpi-grid .kpi .sub { color:var(--muted); font-size:0.88rem; }
+  .kpi-grid .kpi:nth-child(1) { --c:#e58aa8; --ink:#a03a5c; --fill:#fbe9ef; --edge:#f0c6d3; }
+  .kpi-grid .kpi:nth-child(2) { --c:#ec9f7e; --ink:#a24d24; --fill:#fcede4; --edge:#f1cdb9; }
+  .kpi-grid .kpi:nth-child(3) { --c:#d9b45a; --ink:#84651a; --fill:#faf2dc; --edge:#ebdba9; }
+  .kpi-grid .kpi:nth-child(4) { --c:#5ec28a; --ink:#1b7044; --fill:#e4f6ec; --edge:#bde3cc; }
+
+  .rec-box { background:#f4f9fd; border:1px solid #8fbbd9; border-top:4px solid #5aaee0; box-shadow:0 1px 5px rgba(30,70,110,.10); }
+  .rec-box h2 { color:#17608f; }
+  .rec-list { color:#22364b; font-size:1rem; }
+  .rec-badge { background:#d5e6f3; color:#1e3a52; font-size:0.9rem; border:1px solid #a9c6dc; }
+  .rec-badge.rnps { background:#bfe9d0; color:#0f5132; border-color:#8fd0ac; }
+  .rec-badge.nps { background:#f6e3a8; color:#5d4710; border-color:#e0c36e; }
+  .rec-basis { margin:2px 0 12px; font-size:0.93rem; color:#27425b; background:#e6f1fa; border-left:3px solid #5aaee0; padding:9px 13px; border-radius:6px; }
+  .rec-warn { margin:0 0 14px; font-size:0.95rem; color:#5b3d06; background:#fff4e0; border:1px solid #e8c27a; border-left:4px solid #d99a2b; padding:10px 14px; border-radius:8px; }
+
+  .d-card { background:#fff; border:1px solid var(--border); }
+  .d-card.rnps { background:#e4f6ec; border:1px solid #bde3cc; border-top:3px solid #5ec28a; }
+  .d-card.nps { background:#faf2dc; border:1px solid #ebdba9; border-top:3px solid #d9b45a; }
+  .d-card.nps h3 { color:#84651a; }
+  .d-card.rnps h3 { color:#1b7044; }
+  .d-card ul { color:#2a3f55; font-size:0.93rem; }
+
+  .tab { background:#f2f8fd; border:1px solid #b2d0e6; color:#35516c; font-size:0.93rem; }
+  .tab:hover { background:#e3f0fa; }
+  .tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .table-wrap { background:#fff; border:1px solid #b2d0e6; box-shadow:0 1px 4px rgba(30,70,110,.08); }
+  table { font-size:0.92rem; }
+  th, td { border-bottom:1px solid #dcebf6; }
+  td { color:var(--text); }
+  th { background:#e1eefa; color:#17608f; }
+  tr:hover { background:#f0f7fd; }
+  .pos { color:#1a7745; }
+  .neg { color:#b3261e; }
+
+  .guide-box h3 { color:#17608f; }
+  .guide-box ol { color:#27425b; }
+  .guide-note { background:#eaf4fb; border:1px dashed #5aaee0; color:var(--muted); font-size:0.92rem; }
+  .guide-slot { background:#f2f8fd; border:1px solid #b2d0e6; color:var(--muted); font-size:0.9rem; }
 </style>
 </head>
 <body>
@@ -97,13 +167,13 @@
       <p>अधिकृत वेतन मॅट्रिक्स (S-1 ते S-31) • कालबद्ध पदोन्नती (MACP) वेतन निश्चिती • निधी चक्रवाढ • हमी निवृत्तीवेतन व 20-वर्षीय महागाई तुलना</p>
     </div>
     <div class="btn-bar">
-      <button class="btn-primary" onclick="calculate()">पुनर्गणना करा</button>
+      <button class="btn-primary" onclick="resetAll()">नवीन गणना (सर्व इनपुट पुसा)</button>
       <button class="btn-secondary" onclick="exportCSV()">CSV तक्ता डाउनलोड करा</button>
     </div>
   </header>
 
   <div class="meta-bar">
-    <div><span class="version-pill">आवृत्ती v3.2 (अद्यतन: डिसेंबर 2026)</span></div>
+    <div><span class="version-pill">आवृत्ती v3.6 (अद्यतन: डिसेंबर 2026)</span></div>
     <div><strong>अस्वीकरण (Disclaimer):</strong> हे कॅल्क्युलेटर केवळ माहिती व अंदाजासाठी आहे. अधिकृत निर्णयापूर्वी संबंधित शासन निर्णय (GR), लेखा कार्यालय व NPS/RNPS नोंदींची खात्री करा.</div>
   </div>
 
@@ -228,7 +298,7 @@
         <input type="number" id="lumpInvestRate" value="" placeholder="उदा. 7.5" step="0.25" onchange="calculate()" />
       </div>
       <p style="font-size:0.78rem; color:var(--muted); margin:4px 0 0;">
-        *कर्मचारी हिस्सा (मूळ वेतन + महागाई भत्ता) याच्या 10% निश्चित आहे. RNPS मध्ये कर्मचाऱ्याला भरलेली वर्गणी/रक्कम परत देण्याची किंवा संचित निधीतून रक्कम काढण्याची मुभा नाही (RNPS परतावा / उचल: ₹0). RNPS निवृत्तीवेतन (शासन निर्णय दि. 20.09.2024 नुसार) शेवटच्या मूळ वेतनाच्या 50% × (पात्र महिने / 240, कमाल 20 वर्षे) नुसार मोजले आहे (किमान 10 वर्षे सेवेनंतर किमान ₹7,500/-).
+        *कर्मचारी हिस्सा (मूळ वेतन + महागाई भत्ता) याच्या 10% निश्चित आहे. RNPS मध्ये निवृत्तीच्या वेळी संचित निधीतील 60% रक्कम शासनाकडे जमा करावी लागते; उर्वरित 40% ची ॲन्युइटी घ्यावी लागते व ती RNPS निवृत्तीवेतन + महागाई वाढ यातून वजा केली जाते (परिपत्रक दि. 06.05.2026, मुद्दा 4 व 6). RNPS निवृत्तीवेतन (शासन निर्णय दि. 20.09.2024 व परिपत्रक दि. 06.05.2026 नुसार) शेवटच्या मूळ वेतनाच्या 50% × (पात्र महिने / 240, कमाल 20 वर्षे) नुसार मोजले आहे (किमान 10 वर्षे सेवेनंतर किमान ₹7,500/-).
       </p>
     </div>
   </div>
@@ -260,11 +330,11 @@
       </ol>
       <div class="guide-note" style="margin-bottom:14px;">
         <strong>सविस्तर स्क्रीनशॉट मार्गदर्शिका (PDF):</strong>
-        <a href="NPS_Contribution_Guide.pdf" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;text-decoration:underline;">
+        <a href="NPS_Contribution_Guide.pdf" target="_blank" rel="noopener" style="color:#17608f;font-weight:700;text-decoration:underline;">
           NPS_Contribution_Guide.pdf येथे उघडा / डाउनलोड करा
         </a>
       </div>
-      <iframe src="NPS_Contribution_Guide.pdf" title="NPS Contribution Guide PDF" width="100%" height="580" style="border:1px solid #334155;border-radius:8px;background:#0f172a;"></iframe>
+      <iframe src="NPS_Contribution_Guide.pdf" title="NPS Contribution Guide PDF" width="100%" height="580" style="border:1px solid #b2d0e6;border-radius:8px;background:#fff;"></iframe>
     </div>
   </div>
 </div>
@@ -398,7 +468,14 @@ function findFixationCellIndex(targetLevel, notionalPay) {
 
 function calculate() {
   const joinDate = parseDMY(document.getElementById('joinDate').value);
-  const retireDate = parseDMY(document.getElementById('retireDate').value);
+  let retireDate = parseDMY(document.getElementById('retireDate').value);
+  if (retireDate) {
+    // Maharashtra rule: retirement is always on the last day of a month
+    retireDate = new Date(retireDate.getFullYear(), retireDate.getMonth() + 1, 0);
+    const snapped = `${pad2(retireDate.getDate())}-${pad2(retireDate.getMonth() + 1)}-${retireDate.getFullYear()}`;
+    const retEl = document.getElementById('retireDate');
+    if (retEl.value !== snapped) retEl.value = snapped;
+  }
   const startMY = parseMY(document.getElementById('startMonth').value);
   const hasMacp = document.getElementById('hasMacp').checked;
   const macpDate = parseDMY(document.getElementById('macpDate').value);
@@ -418,7 +495,7 @@ function calculate() {
     document.getElementById('recBox').innerHTML = `
       <span class="rec-badge">माहिती भरा</span>
       <h2>तुमचा NPS विरुद्ध RNPS तुलनात्मक अहवाल तयार करण्यासाठी वरील रकाने भरा</h2>
-      <p style="margin:0;color:#cbd5e1;font-size:0.92rem;">रुजू दिनांक, सेवानिवृत्ती दिनांक, गणना सुरू करण्याचा महिना, वेतन स्तर, टप्पा, महागाई भत्ता व अपेक्षित परतावा दर भरल्यानंतर येथे संपूर्ण विश्लेषण दिसेल. कर्मचारी हिस्सा कसा पहावा यासाठी खालील <strong>"NPS कर्मचारी हिस्सा कसा पहावा?"</strong> टॅब पहा.</p>
+      <p style="margin:0;color:#32495f;font-size:0.95rem;">रुजू दिनांक, सेवानिवृत्ती दिनांक, गणना सुरू करण्याचा महिना, वेतन स्तर, टप्पा, महागाई भत्ता व अपेक्षित परतावा दर भरल्यानंतर येथे संपूर्ण विश्लेषण दिसेल. कर्मचारी हिस्सा कसा पहावा यासाठी खालील <strong>"NPS कर्मचारी हिस्सा कसा पहावा?"</strong> टॅब पहा.</p>
     `;
     document.getElementById('viewFy').innerHTML = '<div style="padding:18px;color:var(--muted);">कृपया वरील सेवा व वेतन तपशील भरा.</div>';
     document.getElementById('viewMo').innerHTML = '<div style="padding:18px;color:var(--muted);">कृपया वरील सेवा व वेतन तपशील भरा.</div>';
@@ -525,7 +602,7 @@ function calculate() {
 
     rows.push({
       monthLabel, fy, displayLevel, displayCell,
-      basic: effBasic, daPct, daAmt, emoluments,
+      basic: effBasic, basicFull: basic, daPct, daAmt, emoluments,
       empContrib, govtNps, totalNps, rnpsIndiv, rnpsGovt, note
     });
 
@@ -577,7 +654,7 @@ function calculate() {
 
   const eligRnps = totalServiceMonths >= 120;
   const propFactor = Math.min(1, totalServiceMonths / 240);
-  const lastBasic = rows.length ? rows[rows.length - 1].basic : 0;
+  const lastBasic = rows.length ? rows[rows.length - 1].basicFull : 0;
   let rnpsBasicPension = eligRnps ? (0.50 * lastBasic * propFactor) : 0;
   if (eligRnps && rnpsBasicPension < 7500) rnpsBasicPension = 7500;
 
@@ -586,6 +663,11 @@ function calculate() {
   const rnpsTotalPension = rnpsBasicPension + rnpsDrAmt;
   const rnpsFamilyPension = 0.60 * rnpsBasicPension;
   const rnpsLumpSum = 0;
+  // Circular 06.05.2026: 60% of corpus is deposited with Govt; annuity on remaining 40% is deducted from RNPS pension + DR
+  const rnpsDeposit = finalCorpus * 0.60;
+  const rnpsAnnuityCorpus = finalCorpus * 0.40;
+  const rnpsAnnuityMonthly = (rnpsAnnuityCorpus * annuityRate) / 12;
+  const rnpsGovtPays = Math.max(0, rnpsTotalPension - rnpsAnnuityMonthly);
 
   const annualDaIncrease = daStep * 2;
 
@@ -608,20 +690,47 @@ function calculate() {
     <div class="kpi green">
       <div class="label">RNPS सुरुवातीचे मासिक निवृत्तीवेतन</div>
       <div class="val">${fmt(rnpsTotalPension)}/महिना</div>
-      <div class="sub">मूळ पेन्शन ${fmt(rnpsBasicPension)} + ${retireDaPct}% महागाई वाढ • RNPS परतावा/उचल: ${fmt(rnpsLumpSum)}</div>
+      <div class="sub">मूळ पेन्शन ${fmt(rnpsBasicPension)} + ${retireDaPct}% महागाई वाढ • त्यापैकी ॲन्युइटी ${fmt(rnpsAnnuityMonthly)} + शासन देय ${fmt(rnpsGovtPays)} • निधीतील 60% (${fmt(rnpsDeposit)}) शासनाकडे जमा</div>
     </div>
   `;
 
-  const annuityDiff = rnpsTotalPension - npsMonthlyPension;
   const combinedDiffYear1 = rnpsTotalPension - npsCombinedYear1Income;
-  const winner = eligRnps && annuityDiff > 0 ? 'RNPS (सुधारीत राष्ट्रीय निवृत्तिवेतन योजना)' : 'NPS (राष्ट्रीय निवृत्तीवेतन प्रणाली)';
+
+  // Recommendation: compare total monthly income over the first 20 years after retirement
+  // (same assumptions as the 20-year table: NPS income is flat, RNPS grows with DR)
+  let npsCum20 = 0, rnpsCum20 = 0, breakEvenYear = 0;
+  for (let yr = 1; yr <= 40; yr++) {
+    const daY = retireDaPct + (yr - 1) * annualDaIncrease;
+    const rnpsY = rnpsBasicPension * (1 + daY / 100);
+    if (yr <= 20) { npsCum20 += npsCombinedYear1Income * 12; rnpsCum20 += rnpsY * 12; }
+    if (!breakEvenYear && rnpsY >= npsCombinedYear1Income) breakEvenYear = yr;
+  }
+  const rnpsWins = eligRnps && rnpsCum20 > npsCum20;
+  const winner = rnpsWins ? 'RNPS (सुधारीत राष्ट्रीय निवृत्तिवेतन योजना)' : 'NPS (राष्ट्रीय निवृत्तीवेतन प्रणाली)';
+
+  const basisText = eligRnps
+    ? `निष्कर्षाचा आधार: निवृत्तीनंतरच्या पहिल्या 20 वर्षांचे एकूण मासिक उत्पन्न — NPS <strong>${fmt(npsCum20)}</strong> (स्थिर) विरुद्ध RNPS <strong>${fmt(rnpsCum20)}</strong> (दरवर्षी महागाई राहतीसह). NPS मध्ये ${fmt(npsLump)} एकरकमी मुद्दल कायम राहते, तर RNPS मध्ये ती रक्कम शासनाकडे जाते. मात्र RNPS चे उत्पन्न शासकीय हमीचे आहे, तर NPS चे उत्पन्न तुम्ही गृहीत धरलेल्या ${(lumpInvestRate*100).toFixed(1)}% व्याज/परताव्यावर अवलंबून आहे.`
+    : 'RNPS साठी किमान 10 वर्षे सेवा आवश्यक आहे; तुमची सेवा त्यापेक्षा कमी असल्याने NPS लागू राहील.';
+
+  let daEffectText;
+  if (!eligRnps) {
+    daEffectText = 'RNPS साठी पात्रता नसल्याने हा मुद्दा लागू होत नाही.';
+  } else {
+    daEffectText = `पहिल्या वर्षी NPS चे उत्पन्न <strong>${fmt(npsCombinedYear1Income)}</strong> तर RNPS चे <strong>${fmt(rnpsTotalPension)}</strong> आहे. NPS चे उत्पन्न स्थिर राहते, तर RNPS मध्ये दरवर्षी मूळ पेन्शनवर (<strong>${fmt(rnpsBasicPension)}</strong>) अंदाजे <strong>+${annualDaIncrease}% महागाई राहत (DR)</strong> वाढत जाते. ` +
+      (breakEvenYear === 1 ? 'RNPS चे उत्पन्न पहिल्या वर्षापासूनच NPS पेक्षा जास्त आहे.' :
+       breakEvenYear > 1 ? `तुमच्या गृहीतकांनुसार RNPS चे मासिक उत्पन्न <strong>वर्ष ${breakEvenYear}</strong> पासून NPS पेक्षा जास्त होते; तोपर्यंत NPS पुढे राहते.` :
+       'तुमच्या गृहीतकांनुसार पुढील 40 वर्षांतही RNPS चे मासिक उत्पन्न NPS पेक्षा जास्त होत नाही.');
+  }
 
   document.getElementById('recBox').innerHTML = `
-    <span class="rec-badge">शिफारस केलेला पर्याय: ${winner}</span>
+    <span class="rec-badge ${rnpsWins ? 'rnps' : 'nps'}">शिफारस केलेला पर्याय: ${winner}</span>
+    <p class="rec-basis">${basisText}</p>
+    <div class="rec-warn"><strong>⚠ RNPS चा पर्याय अंतिम आहे:</strong> RNPS चा पर्याय एकदा दिल्यानंतर तो कोणत्याही कारणास्तव बदलता येत नाही (शासन निर्णय दि. 20.09.2024). फक्त केंद्र शासनाच्या UPS कडे जाण्यासाठी एकदाच फेरविचार करता येतो, तोही 31.03.2027 पर्यंत किंवा UPS च्या मार्गदर्शक सूचनांतील निवडीची तारीख, यापैकी जी आधी असेल तोपर्यंत. RNPS चा पर्याय देण्याची अंतिम तारीख <strong>31.12.2026</strong> आहे (परिपत्रक दि. 06.05.2026). त्यामुळे सर्व बाबी समजून घेऊनच निर्णय घ्या.</div>
     <h2>आर्थिक तुलनात्मक विश्लेषण व नेमका निर्णय कसा घ्यावा? (${qsYears} वर्षे ${qsRemMonths} महिने सेवा • ${Math.min(totalServiceMonths, 240)}/240 पात्र महिने)</h2>
     <ul class="rec-list">
+      <li><strong>RNPS मध्ये काय द्यावे लागते व काय मिळते:</strong> निवृत्तीच्या वेळी NPS निधीतील 60% रक्कम (<strong>${fmt(rnpsDeposit)}</strong>) शासनाकडे जमा करावी लागेल. उरलेल्या 40% (<strong>${fmt(rnpsAnnuityCorpus)}</strong>) ची ॲन्युइटी (<strong>${fmt(rnpsAnnuityMonthly)}/महिना</strong>) घ्यावी लागेल, पण ती RNPS निवृत्तीवेतन + महागाई वाढ यातूनच वजा होते. म्हणजे तुमचे एकूण मासिक उत्पन्न <strong>${fmt(rnpsTotalPension)}</strong> असते (त्यापैकी शासन देय <strong>${fmt(rnpsGovtPays)}</strong>).</li>
       <li><strong>अचूक पहिल्या वर्षाची मासिक उत्पन्न तुलना:</strong> NPS मधील <strong>${(lumpPct*100).toFixed(0)}% एकरकमी रक्कम (${fmt(npsLump)})</strong> जर <strong>${(lumpInvestRate*100).toFixed(1)}%</strong> व्याजदराने गुंतवली, तर त्यातून दरमहा <strong>${fmt(npsLumpMonthlyIncome)}</strong> मिळतात. त्यामध्ये <strong>${(100 - lumpPct*100).toFixed(0)}% ॲन्युइटी (${fmt(npsAnnuityCorpus)})</strong> चे <strong>${fmt(npsMonthlyPension)}</strong> मिळवल्यास NPS चे एकूण सुरुवातीचे उत्पन्न <strong>${fmt(npsCombinedYear1Income)}/महिना</strong> होते (मुद्दल अबाधित राहून). याउलट RNPS चे सुरुवातीचे पेन्शन <strong>${fmt(rnpsTotalPension)}/महिना</strong> आहे (फरक: <strong>${combinedDiffYear1 >= 0 ? '+' : ''}${fmt(combinedDiffYear1)}/महिना</strong>).</li>
-      <li><strong>महागाई (DA/DR) चा दीर्घकालीन परिणाम:</strong> पहिल्या वर्षी NPS (${fmt(npsCombinedYear1Income)}) आणि RNPS (${fmt(rnpsTotalPension)}) जवळपास सारखे वाटतात. परंतु NPS मधील उत्पन्न आयुष्यभर स्थिर राहते, तर RNPS मध्ये दरवर्षी मूळ पेन्शनवर (<strong>${fmt(rnpsBasicPension)}</strong>) अंदाजे <strong>+${annualDaIncrease}% महागाई राहत (DR)</strong> वाढत जाते. त्यामुळे 10–15 वर्षांनंतर RNPS च्या बरोबरीचे उत्पन्न मिळवण्यासाठी NPS मधील <strong>${fmt(npsLump)}</strong> मुद्दलातून पैसे काढावे लागतात.</li>
+      <li><strong>महागाई (DA/DR) चा दीर्घकालीन परिणाम:</strong> ${daEffectText}</li>
       <li><strong>कुटुंब निवृत्तीवेतन व कर (Tax):</strong> RNPS मध्ये कर्मचाऱ्यानंतर जोडीदाराला <strong>${fmt(rnpsFamilyPension)}</strong> (60%) मूळ कुटुंब निवृत्तीवेतन + महागाई वाढ आयुष्यभर मिळते. NPS मध्ये <em>Return of Purchase Price (ROP)</em> ॲन्युइटी निवडल्यास <strong>${fmt(npsAnnuityCorpus)}</strong> रक्कम वारसाला परत मिळते. एकरकमी NPS उचल (${fmt(npsLump)}) करमुक्त असली तरी त्यावरील मासिक व्याज आणि दोन्ही योजनांमधील मासिक पेन्शन हे करपात्र उत्पन्नात गणले जाते.</li>
       <li><strong>महत्त्वाची दक्षता (RNPS साठी):</strong> जर आपण RNPS निवडणार असाल, तर सध्याच्या <strong>${fmt(openingCorpus)}</strong> या NPS निधीतून कोणतीही रक्कम काढू नका. यापूर्वी काढलेली कोणतीही रक्कम <strong>10% व्याजासह</strong> भरणे आवश्यक राहील. (टीप: राजीनामा दिल्यास RNPS लागू राहणार नाही.)</li>
     </ul>
@@ -661,7 +770,7 @@ function calculate() {
       <td>${fmt(f.govt)}</td><td><strong>${fmt(f.total)}</strong></td><td>${fmt(f.rnpsIndiv + f.rnpsGovt)}</td>
     </tr>`;
   });
-  fyHtml += `<tr style="background:#0f172a;font-weight:700;">
+  fyHtml += `<tr style="background:#dcecf8;font-weight:700;">
     <td>एकूण</td><td>${rows.length}</td><td>—</td><td>—</td><td>—</td>
     <td>${fmt(totEmol)}</td><td>${fmt(totEmp)}</td><td>${fmt(totGov)}</td><td>${fmt(totAll)}</td><td>${fmt(totRnps)}</td>
   </tr></tbody></table>`;
@@ -699,8 +808,8 @@ function calculate() {
     </tr>`;
   });
   compHtml += `<tr style="background:rgba(16,185,129,0.12);">
-    <td><strong>RNPS (सुधारीत राष्ट्रीय निवृत्तिवेतन योजना)</strong></td><td>शासकीय हमी निधी</td><td>${fmt(rnpsLumpSum)} (परतावा नाही)</td>
-    <td>शासकीय हमी</td><td><strong style="color:var(--green);">${fmt(rnpsTotalPension)}/महिना</strong></td><td><strong style="color:var(--green);">${fmt(rnpsTotalPension)}/महिना</strong></td>
+    <td><strong>RNPS (सुधारीत राष्ट्रीय निवृत्तिवेतन योजना)</strong></td><td>${fmt(finalCorpus)} (${(npsReturn*100).toFixed(0)}% परतावा गृहीत)</td><td>${fmt(rnpsLumpSum)} (60% = ${fmt(rnpsDeposit)} शासनाकडे जमा)</td>
+    <td>${fmt(rnpsAnnuityCorpus)} (40%; पेन्शनमधून वजा)</td><td><strong style="color:var(--green);">${fmt(rnpsTotalPension)}/महिना</strong></td><td><strong style="color:var(--green);">${fmt(rnpsTotalPension)}/महिना</strong></td>
     <td>पूर्ण महागाई वाढ (+${annualDaIncrease}%/वर्ष, मूळ ${fmt(rnpsBasicPension)} वर)</td>
   </tr></tbody></table>`;
   document.getElementById('viewComp').innerHTML = compHtml;
@@ -731,6 +840,25 @@ function calculate() {
   });
   postHtml += `</tbody></table>`;
   document.getElementById('viewPost').innerHTML = postHtml;
+}
+
+function resetAll() {
+  if (!confirm('सर्व इनपुट पुसून नवीन गणना सुरू करायची आहे का?')) return;
+  ['joinDate','retireDate','startMonth','openingCorpus','pastEmpContrib','startDA','daStep',
+   'npsReturn','annuityRate','lumpPct','govtContribPct','lumpInvestRate','macpDate'
+  ].forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('currIncMonth').value = '7';
+  document.getElementById('macpIncMonth').value = '7';
+  document.getElementById('hasMacp').checked = false;
+  toggleMacp();
+  document.getElementById('currLevel').value = '';
+  document.getElementById('macpLevel').value = '';
+  populateCells('currLevel', 'currCell', 0);
+  populateCells('macpLevel', 'macpCell', 0);
+  lastMonthlyRows = [];
+  switchTab('fy');
+  calculate();
+  document.getElementById('joinDate').focus();
 }
 
 function exportCSV() {
