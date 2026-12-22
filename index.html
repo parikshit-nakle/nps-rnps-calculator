@@ -153,6 +153,8 @@
   .pos { color:#1a7745; }
   .neg { color:#b3261e; }
 
+  .field-note { margin-top:10px; padding:9px 12px; font-size:0.88rem; line-height:1.55; color:#27425b; background:rgba(255,255,255,.7); border:1px solid var(--edge); border-left:3px solid var(--c, var(--accent)); border-radius:6px; }
+  .field-note strong { color:var(--ink, #17608f); }
   .guide-box h3 { color:#17608f; }
   .guide-box ol { color:#27425b; }
   .guide-note { background:#eaf4fb; border:1px dashed #5aaee0; color:var(--muted); font-size:0.92rem; }
@@ -173,7 +175,7 @@
   </header>
 
   <div class="meta-bar">
-    <div><span class="version-pill">आवृत्ती v3.6 (अद्यतन: डिसेंबर 2026)</span></div>
+    <div><span class="version-pill">आवृत्ती v3.7 (अद्यतन: डिसेंबर 2026)</span></div>
     <div><strong>अस्वीकरण (Disclaimer):</strong> हे कॅल्क्युलेटर केवळ माहिती व अंदाजासाठी आहे. अधिकृत निर्णयापूर्वी संबंधित शासन निर्णय (GR), लेखा कार्यालय व NPS/RNPS नोंदींची खात्री करा.</div>
   </div>
 
@@ -204,6 +206,12 @@
       <div class="field">
         <label>गणना सुरू करण्याचा महिना (mm-yyyy)</label>
         <input type="text" id="startMonth" value="" placeholder="mm-yyyy" maxlength="7" oninput="formatMonthInput(this)" onchange="calculate()" />
+      </div>
+      <div class="field-note">
+        <strong>गणना सुरू करण्याचा महिना कोणता टाकावा?</strong><br>
+        तुमच्या PRAN खात्यात शेवटची मासिक वर्गणी ज्या महिन्याची जमा झाली आहे, त्या महिन्यानंतरचा महिना येथे टाका.
+        <em>उदा.</em> PRAN statement मध्ये शेवटची वर्गणी नोव्हेंबर 2026 ची दिसत असल्यास <strong>12-2026</strong> टाका, आणि वरील “आजपर्यंतचा एकूण NPS निधी” व “आजपर्यंतचा कर्मचारी हिस्सा” या दोन्ही रकमा नोव्हेंबर 2026 पर्यंतच्याच टाका.<br>
+        नियुक्तीनंतर लगेच वर्गणी PRAN खात्यात जमा होत नाही. नियुक्तीचा महिना टाकल्यास, ज्या महिन्यांची वर्गणी निधीत आधीच आहे ती व तिचे व्याज पुन्हा मोजले जाईल आणि अंतिम निधी प्रत्यक्षापेक्षा जास्त दिसेल.
       </div>
     </div>
 
