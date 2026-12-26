@@ -116,6 +116,9 @@
   .grid-inputs .panel:nth-child(2) { --c:#5aaee0; --ink:#1d6a9c; --fill:#e8f4fc; --edge:#bcd9ee; }
   .grid-inputs .panel:nth-child(3) { --c:#8097e6; --ink:#3b4ea6; --fill:#e8ecfa; --edge:#c6cff0; }
   .grid-inputs .panel:nth-child(4) { --c:#a58fe0; --ink:#5a3fa0; --fill:#eee9fa; --edge:#d4c9f0; }
+  .grid-inputs .panel:nth-child(5) { --c:#9bc15a; --ink:#4a6b1d; --fill:#eef4df; --edge:#d6e5b4; }
+  .panel.wide { grid-column: 1 / -1; }
+  .row-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; }
 
   .kpi-grid .kpi .label { color:var(--ink); font-size:0.9rem; }
   .kpi-grid .kpi .val { color:var(--ink); }
@@ -159,6 +162,12 @@
   .guide-box ol { color:#27425b; }
   .guide-note { background:#eaf4fb; border:1px dashed #5aaee0; color:var(--muted); font-size:0.92rem; }
   .guide-slot { background:#f2f8fd; border:1px solid #b2d0e6; color:var(--muted); font-size:0.9rem; }
+  .lbl-en { display:none; }
+  html.translated-ltr[lang^="en"] .lbl-mr { display:none; }
+  html.translated-ltr[lang^="en"] .lbl-en { display:inline; }
+  .c-past { color:#6b5200; } .c-fut { color:#00707a; } .c-lump { color:#a8430a; } .c-dep { color:#7a3b12; }
+  .c-acorp { color:#5a3fa0; } .c-ann { color:#0b5fb0; } .c-int { color:#96206f; }
+  .c-base { color:#0f6b3f; } .c-da { color:#4a6b1d; } .c-gov { color:#b3261e; }
 </style>
 </head>
 <body>
@@ -175,7 +184,7 @@
   </header>
 
   <div class="meta-bar">
-    <div><span class="version-pill">आवृत्ती v3.7 (अद्यतन: डिसेंबर 2026)</span></div>
+    <div><span class="version-pill">आवृत्ती v4.1 (अद्यतन: डिसेंबर 2026)</span></div>
     <div><strong>अस्वीकरण (Disclaimer):</strong> हे कॅल्क्युलेटर केवळ माहिती व अंदाजासाठी आहे. अधिकृत निर्णयापूर्वी संबंधित शासन निर्णय (GR), लेखा कार्यालय व NPS/RNPS नोंदींची खात्री करा.</div>
   </div>
 
@@ -295,6 +304,7 @@
         <div class="field">
           <label>NPS एकरकमी उचल (%)</label>
           <input type="number" id="lumpPct" value="" placeholder="उदा. 60" min="0" max="60" step="5" onchange="calculate()" />
+          <div class="err-msg" id="lumpNote"></div>
         </div>
         <div class="field">
           <label>शासकीय NPS / RNPS हिस्सा (%)</label>
@@ -309,6 +319,27 @@
         *कर्मचारी हिस्सा (मूळ वेतन + महागाई भत्ता) याच्या 10% निश्चित आहे. RNPS मध्ये निवृत्तीच्या वेळी संचित निधीतील 60% रक्कम शासनाकडे जमा करावी लागते; उर्वरित 40% ची ॲन्युइटी घ्यावी लागते व ती RNPS निवृत्तीवेतन + महागाई वाढ यातून वजा केली जाते (परिपत्रक दि. 06.05.2026, मुद्दा 4 व 6). RNPS निवृत्तीवेतन (शासन निर्णय दि. 20.09.2024 व परिपत्रक दि. 06.05.2026 नुसार) शेवटच्या मूळ वेतनाच्या 50% × (पात्र महिने / 240, कमाल 20 वर्षे) नुसार मोजले आहे (किमान 10 वर्षे सेवेनंतर किमान ₹7,500/-).
       </p>
     </div>
+
+    <div class="panel wide">
+      <h2>5. माजी सैनिकांसाठी — लष्करी निवृत्तीवेतन (असल्यास)</h2>
+      <div class="row-3">
+        <div class="field">
+          <label>मूळ लष्करी निवृत्तीवेतन (₹) — PPO नुसार, DR शिवाय</label>
+          <input type="number" id="milBasic" value="" placeholder="उदा. 25000" step="500" onchange="calculate()" />
+        </div>
+        <div class="field">
+          <label>सध्याचा महागाई सवलत / DA दर (%)</label>
+          <input type="number" id="milDa" value="" placeholder="उदा. 60" step="1" onchange="calculate()" />
+        </div>
+        <div class="field">
+          <label>अपेक्षित सहामाही महागाई भत्ता वाढ (% जानेवारी व जुलै)</label>
+          <input type="number" id="milDaStep" value="" placeholder="उदा. 3" step="0.5" onchange="calculate()" />
+        </div>
+      </div>
+      <div class="field-note">
+        फक्त माजी सैनिकांसाठी (नसल्यास रिकामे ठेवा). तिन्ही रकाने भरल्यावर खालील <strong>“माजी सैनिकांसाठी”</strong> टॅबमध्ये लष्करी + नागरी निवृत्तीवेतनाचे एकूण उत्पन्न दिसेल. हे दर गणना सुरू करण्याच्या महिन्यापासून लागू मानले आहेत.
+      </div>
+    </div>
   </div>
 
   <div class="kpi-grid" id="kpiGrid"></div>
@@ -320,12 +351,40 @@
     <div class="tab" id="tabComp" onclick="switchTab('comp')">NPS बहु-परतावा तुलना (8% / 10% / 12%)</div>
     <div class="tab" id="tabPost" onclick="switchTab('post')">सेवानिवृत्तीनंतरची 20-वर्षीय महागाई तुलना</div>
     <div class="tab" id="tabGuide" onclick="switchTab('guide')">NPS कर्मचारी हिस्सा कसा पहावा?</div>
+    <div class="tab" id="tabEx" onclick="switchTab('ex')">माजी सैनिकांसाठी</div>
   </div>
 
   <div class="table-wrap" id="viewFy"></div>
   <div class="table-wrap hidden" id="viewMo"></div>
   <div class="table-wrap hidden" id="viewComp"></div>
   <div class="table-wrap hidden" id="viewPost"></div>
+  <div class="table-wrap hidden" id="viewEx" style="max-height:none;">
+    <div class="guide-box">
+      <h3>माजी सैनिकांसाठी — लष्करी निवृत्तीवेतन सुरू असताना नागरी सेवेत आलेल्यांसाठी</h3>
+      <p style="margin:0 0 12px;">तुम्ही लष्करातून निवृत्त होऊन राज्य शासनाच्या सेवेत आला असाल आणि लष्करी निवृत्तीवेतन सुरू असेल, तर NPS किंवा RNPS निवडताना खालील मुद्दे विचारात घ्या. ही माहिती निर्णयासाठी मार्गदर्शन आहे, आर्थिक किंवा कायदेशीर सल्ला नाही.</p>
+
+      <h3 style="margin-top:6px;">तुमचे एकूण उत्पन्न (लष्करी + नागरी)</h3>
+      <div id="exDynamic" style="overflow-x:auto;margin-bottom:14px;"></div>
+
+      <h3>विचारात घ्यावेत असे मुद्दे</h3>
+      <ol>
+        <li><strong>नागरी सेवा किती वर्षांची होणार:</strong> RNPS मध्ये 10 वर्षांपेक्षा कमी सेवा असल्यास निवृत्तीवेतन मिळत नाही. 10 ते 20 वर्षे सेवा असल्यास सेवेच्या प्रमाणात निवृत्तीवेतन मिळते आणि 20 वर्षे किंवा अधिक सेवेसाठी शेवटच्या वेतनाच्या 50%. माजी सैनिक उशिरा नागरी सेवेत येत असल्याने हा मुद्दा सर्वात महत्त्वाचा आहे.</li>
+        <li><strong>लष्करी निवृत्तीवेतनाचा आधार:</strong> ते आजीवन मिळणारे व महागाईनुसार वाढणारे हमीचे उत्पन्न आहे. जर ते घरखर्चासाठी पुरेसे असेल तर RNPS च्या हमीची गरज कमी होते आणि NPS चा 60% एकरकमी निधी (कुटुंबाच्या गरजा किंवा वारसांसाठी) अधिक उपयोगी ठरू शकतो. लष्करी निवृत्तीवेतन कमी असेल तर RNPS ची हमी व वाढते निवृत्तीवेतन अधिक महत्त्वाचे ठरते.</li>
+        <li><strong>कर (Tax):</strong> लष्करी निवृत्तीवेतन व RNPS निवृत्तीवेतन दोन्ही करपात्र उत्पन्नात गणले जातात, तर NPS ची 60% एकरकमी रक्कम करमुक्त असते. RNPS मध्ये शासनाकडे जमा करावयाच्या 60% रकमेचा कर-परिणाम स्पष्ट नाही; कर सल्लागाराकडून खात्री करा.</li>
+        <li><strong>कुटुंब निवृत्तीवेतन:</strong> लष्करी व RNPS ही दोन्ही निवृत्तीवेतने एकत्र मिळत असतील तर दोन्हीचे कुटुंब निवृत्तीवेतनही मिळेल असे गृहीत धरले जाते. मात्र एकापेक्षा अधिक कुटुंब निवृत्तीवेतनाबाबत अटी किंवा मर्यादा असू शकतात, म्हणून लेखी खात्री करा.</li>
+        <li><strong>लष्करी सेवा गणली जात नाही:</strong> RNPS साठी फक्त ज्या महिन्यांचे अंशदान भरले आहे त्या नागरी सेवेचा कालावधी गणला जातो (शासन निर्णय दि. 20.09.2024, मुद्दा 3).</li>
+        <li><strong>पर्याय अंतिम आहे:</strong> RNPS चा पर्याय एकदा दिल्यानंतर बदलता येत नाही आणि तो देण्याची अंतिम तारीख 31.12.2026 आहे (परिपत्रक दि. 06.05.2026).</li>
+      </ol>
+
+      <h3>आहरण व संवितरण अधिकारी (DDO) / कोषागाराकडून लेखी खात्री करा</h3>
+      <ol>
+        <li>माजी सैनिकांसाठी RNPS बाबत वेगळा शासन आदेश किंवा अट आहे का?</li>
+        <li>लष्करी निवृत्तीवेतन व RNPS निवृत्तीवेतन एकत्र घेण्यास कोणताही अडथळा नाही ना?</li>
+        <li>दोन्ही निवृत्तीवेतनांचे कुटुंब निवृत्तीवेतन एकत्र मिळते का?</li>
+        <li>RNPS मध्ये शासनाकडे जमा होणाऱ्या 60% रकमेचा कर-परिणाम काय?</li>
+      </ol>
+    </div>
+  </div>
   <div class="table-wrap hidden" id="viewGuide">
     <div class="guide-box">
       <h3>NPS मधील आजपर्यंतचा वैयक्तिक कर्मचारी हिस्सा (Individual Contribution) कसा तपासावा?</h3>
@@ -384,6 +443,47 @@ const PAY_MATRIX = {
 
 const MARATHI_MONTHS = ["जानेवारी", "फेब्रुवारी", "मार्च", "एप्रिल", "मे", "जून", "जुलै", "ऑगस्ट", "सप्टेंबर", "ऑक्टोबर", "नोव्हेंबर", "डिसेंबर"];
 let lastMonthlyRows = [];
+// Chrome translate चे चुकीचे इंग्रजी भाषांतर टाळण्यासाठी स्वतंत्र इंग्रजी नाव
+const EMP_LABEL = '<span class="lbl-mr">संपूर्ण सेवेतील एकूण कर्मचारी कपात</span><span class="lbl-en" translate="no">Total employee deduction across service</span>';
+const bi = (mr, en) => `<span class="lbl-mr">${mr}</span><span class="lbl-en" translate="no">${en}</span>`;
+
+// मूळ रक्कम धरून 20 वर्षांची तुलना व बरोबरीचे वर्ष
+function principalNote(o) {
+  const rnpsCum = n => { let t = 0; for (let y = 1; y <= n; y++) t += o.base * (1 + (o.da + (y - 1) * o.step) / 100) * 12; return t; };
+  const evenYear = rate => {
+    const monthly = o.annuity + o.lump * rate / 12;
+    for (let n = 1; n <= 40; n++) if (rnpsCum(n) >= monthly * 12 * n + o.lump) return n;
+    return 0;
+  };
+  const npsInc = (o.annuity + o.lump * o.rate / 12) * 240;
+  const rnpsInc = rnpsCum(20);
+  const diff = rnpsInc - npsInc;          // + म्हणजे RNPS चे उत्पन्न जास्त
+  const net = diff - o.lump;              // + म्हणजे मूळ धरूनही RNPS पुढे
+  const hi = diff > 0 ? 'RNPS' : 'NPS', d = fmt(Math.abs(diff)), P = fmt(o.lump), N = fmt(Math.abs(net));
+  const s1 = bi(`20 वर्षांत ${hi} मधून ${d} जास्त उत्पन्न मिळते.`, `Over 20 years, ${hi} pays ${d} more in income.`);
+  const s2 = diff > 0
+    ? bi(`पण NPS मध्ये ${P} मूळ रक्कम तुमच्याकडे राहते.`, `But in NPS you keep the principal of ${P}.`)
+    : bi(`शिवाय NPS मध्ये ${P} मूळ रक्कम तुमच्याकडे राहते.`, `Also, in NPS you keep the principal of ${P}.`);
+  const s3 = net > 0
+    ? bi(`मूळ रक्कम धरूनही 20 वर्षांनंतर RNPS ${N} ने पुढे आहे.`, `Even counting the principal, RNPS is ahead by ${N} after 20 years.`)
+    : bi(`मूळ रक्कम धरल्यास 20 वर्षांनंतर NPS ${N} ने पुढे आहे.`, `Counting that principal, NPS is ahead by ${N} after 20 years.`);
+  const pct = r => +(r * 100).toFixed(2);
+  const e1 = evenYear(o.rate), e2 = o.rate > 0.07 ? evenYear(0.07) : 0;
+  let even;
+  if (!e1) {
+    even = bi('40 वर्षांतही बरोबरी होत नाही.', 'No break-even within 40 years.');
+  } else {
+    even = bi(`एकरकमी रकमेवर ${pct(o.rate)}% व्याज मिळाल्यास सुमारे ${e1} वर्षांनी${e2 ? `, आणि 7% मिळाल्यास सुमारे ${e2} वर्षांनी` : ''} RNPS पुढे जाते.`,
+              `RNPS moves ahead after about ${e1} years if your lump sum earns ${pct(o.rate)}%${e2 ? `, or about ${e2} years if it earns 7%` : ''}.`);
+  }
+  return `<div class="rec-basis">
+    <p><strong>${bi('निर्णय घेण्यापूर्वी हेही पाहा', 'Check this before deciding')}</strong></p>
+    <p>${s1} ${s2} ${s3}</p>
+    <p><strong>${bi('बरोबरी:', 'Break-even:')}</strong> ${even}</p>
+    <p>${bi('NPS चा हिशेब मूळ रक्कम खर्च न करता आणि निवडलेले व्याज सतत मिळेल असे धरून आहे. कर धरलेला नाही. RNPS मध्ये शासनाची हमी, महागाई वाढ आणि कुटुंब निवृत्तिवेतन मिळते.', 'The NPS figure assumes you do not spend the principal and keep earning the chosen interest. Tax is not included. RNPS gives a government guarantee, dearness increases and family pension.')}</p>
+  </div>`;
+}
+const num = (cls, text) => `<b class="${cls}">${text}</b>`;
 
 function fmt(n) {
   return '₹' + Math.round(n).toLocaleString('en-IN');
@@ -460,7 +560,7 @@ function toggleMacp() {
 }
 
 function switchTab(tab) {
-  ['fy','mo','comp','post','guide'].forEach(t => {
+  ['fy','mo','comp','post','guide','ex'].forEach(t => {
     document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('active', t === tab);
     document.getElementById('view' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
   });
@@ -491,11 +591,18 @@ function calculate() {
   const currCellVal = parseInt(document.getElementById('currCell').value, 10);
 
   const errEl = document.getElementById('dateErr');
-  if (!joinDate || !retireDate || !startMY || !currLevelVal || !currCellVal || (hasMacp && !macpDate)) {
+  const beforeStart = !!(retireDate && startMY) && (retireDate.getFullYear() * 12 + retireDate.getMonth() + 1) < (startMY[0] * 12 + startMY[1]);
+  const beforeJoin = !!(retireDate && joinDate) && retireDate < joinDate;
+  const badOrder = beforeStart || beforeJoin;
+  errEl.textContent = badOrder
+    ? 'सेवानिवृत्ती दिनांक हा रुजू दिनांक व गणना सुरू करण्याच्या महिन्याच्या आधीचा असू शकत नाही. कृपया दिनांक तपासा.'
+    : 'कृपया वैध दिनांक dd-mm-yyyy स्वरूपात प्रविष्ट करा (उदा. 02-07-2012).';
+  if (badOrder || !joinDate || !retireDate || !startMY || !currLevelVal || !currCellVal || (hasMacp && !macpDate)) {
+    lastMonthlyRows = [];
     const hasAnyInput = document.getElementById('joinDate').value || document.getElementById('retireDate').value || document.getElementById('startMonth').value || currLevelVal;
-    errEl.style.display = hasAnyInput ? 'block' : 'none';
+    errEl.style.display = (badOrder || hasAnyInput) ? 'block' : 'none';
     document.getElementById('kpiGrid').innerHTML = `
-      <div class="kpi"><div class="label">संपूर्ण सेवेतील कर्मचारी कपात</div><div class="val">—</div><div class="sub">तपशील भरल्यावर गणना होईल</div></div>
+      <div class="kpi"><div class="label">${EMP_LABEL}</div><div class="val">—</div><div class="sub">तपशील भरल्यावर गणना होईल</div></div>
       <div class="kpi purple"><div class="label">अपेक्षित एकूण NPS निधी</div><div class="val">—</div><div class="sub">तपशील भरल्यावर गणना होईल</div></div>
       <div class="kpi amber"><div class="label">NPS मासिक उत्पन्न</div><div class="val">—</div><div class="sub">तपशील भरल्यावर गणना होईल</div></div>
       <div class="kpi green"><div class="label">RNPS सुरुवातीचे मासिक पेन्शन</div><div class="val">—</div><div class="sub">तपशील भरल्यावर गणना होईल</div></div>
@@ -509,6 +616,7 @@ function calculate() {
     document.getElementById('viewMo').innerHTML = '<div style="padding:18px;color:var(--muted);">कृपया वरील सेवा व वेतन तपशील भरा.</div>';
     document.getElementById('viewComp').innerHTML = '<div style="padding:18px;color:var(--muted);">कृपया वरील सेवा व वेतन तपशील भरा.</div>';
     document.getElementById('viewPost').innerHTML = '<div style="padding:18px;color:var(--muted);">कृपया वरील सेवा व वेतन तपशील भरा.</div>';
+    document.getElementById('exDynamic').innerHTML = '<div style="color:var(--muted);">कृपया वरील सेवा व वेतन तपशील तसेच लष्करी निवृत्तीवेतनाचे (कार्ड 5) तपशील भरा.</div>';
     return;
   }
   errEl.style.display = 'none';
@@ -529,7 +637,18 @@ function calculate() {
 
   const npsReturn = (parseFloat(document.getElementById('npsReturn').value) || 0) / 100;
   const annuityRate = (parseFloat(document.getElementById('annuityRate').value) || 0) / 100;
-  const lumpPct = (parseFloat(document.getElementById('lumpPct').value) || 0) / 100;
+  const lumpEl = document.getElementById('lumpPct');
+  const lumpRaw = parseFloat(lumpEl.value) || 0;
+  const lumpVal = Math.min(60, Math.max(0, lumpRaw));
+  const lumpNote = document.getElementById('lumpNote');
+  if (lumpVal !== lumpRaw) {
+    lumpEl.value = lumpVal;
+    lumpNote.textContent = `एकरकमी उचल जास्तीत जास्त 60% असू शकते; ${lumpRaw}% ऐवजी ${lumpVal}% घेतले आहे.`;
+    lumpNote.style.display = 'block';
+  } else if (lumpRaw !== 60) {
+    lumpNote.style.display = 'none';
+  }
+  const lumpPct = lumpVal / 100;
   const govtPct = (parseFloat(document.getElementById('govtContribPct').value) || 0) / 100;
   const lumpInvestRate = (parseFloat(document.getElementById('lumpInvestRate').value) || 0) / 100;
 
@@ -678,27 +797,37 @@ function calculate() {
   const rnpsGovtPays = Math.max(0, rnpsTotalPension - rnpsAnnuityMonthly);
 
   const annualDaIncrease = daStep * 2;
+  const minApplied = eligRnps && 0.50 * lastBasic * propFactor < 7500;
+  const depCls = Math.abs(lumpPct - 0.60) < 1e-9 ? 'c-lump' : 'c-dep';
 
   document.getElementById('kpiGrid').innerHTML = `
     <div class="kpi">
-      <div class="label">संपूर्ण सेवेतील एकूण कर्मचारी कपात</div>
+      <div class="label">${EMP_LABEL}</div>
       <div class="val">${fmt(lifetimeEmpTotal)}</div>
-      <div class="sub">मागील: ${fmt(pastEmpContrib)} + पुढील (${rows.length} महिने): ${fmt(futureEmpTotal)}</div>
+      <div class="sub">मागील: ${num('c-past', fmt(pastEmpContrib))} + पुढील (${rows.length} महिने): ${num('c-fut', fmt(futureEmpTotal))}</div>
     </div>
     <div class="kpi purple">
       <div class="label">अपेक्षित एकूण NPS निधी (${(npsReturn*100).toFixed(1)}%)</div>
       <div class="val">${fmt(finalCorpus)}</div>
-      <div class="sub">${(lumpPct*100).toFixed(0)}% एकरकमी उचल: ${fmt(npsLump)} • ॲन्युइटी: ${fmt(npsAnnuityCorpus)}</div>
+      <div class="sub">${(lumpPct*100).toFixed(0)}% एकरकमी उचल: ${num('c-lump', fmt(npsLump))} • ॲन्युइटी निधी: ${num('c-acorp', fmt(npsAnnuityCorpus))}</div>
     </div>
     <div class="kpi amber">
       <div class="label">NPS मासिक उत्पन्न (पेन्शन + ${(lumpInvestRate*100).toFixed(1)}% व्याज)</div>
       <div class="val">${fmt(npsCombinedYear1Income)}/महिना</div>
-      <div class="sub">ॲन्युइटी ${fmt(npsMonthlyPension)} + एकरकमी व्याज ${fmt(npsLumpMonthlyIncome)} (स्थिर)</div>
+      <div class="sub">ॲन्युइटी ${num('c-ann', fmt(npsMonthlyPension))} (निधी ${num('c-acorp', fmt(npsAnnuityCorpus))} × ${+(annuityRate*100).toFixed(2)}% ÷ 12)<br>+ एकरकमी व्याज ${num('c-int', fmt(npsLumpMonthlyIncome))} (${num('c-lump', fmt(npsLump))} × ${+(lumpInvestRate*100).toFixed(2)}% ÷ 12) • स्थिर</div>
     </div>
     <div class="kpi green">
       <div class="label">RNPS सुरुवातीचे मासिक निवृत्तीवेतन</div>
-      <div class="val">${fmt(rnpsTotalPension)}/महिना</div>
-      <div class="sub">मूळ पेन्शन ${fmt(rnpsBasicPension)} + ${retireDaPct}% महागाई वाढ • त्यापैकी ॲन्युइटी ${fmt(rnpsAnnuityMonthly)} + शासन देय ${fmt(rnpsGovtPays)} • निधीतील 60% (${fmt(rnpsDeposit)}) शासनाकडे जमा</div>
+      ${eligRnps ? `<div class="val">${fmt(rnpsTotalPension)}/महिना</div>
+      <div class="sub">
+        मूळ पेन्शन ${num('c-base', fmt(rnpsBasicPension))} ${minApplied ? '(किमान ₹7,500 लागू)' : `= शेवटचे मूळ वेतन ${fmt(lastBasic)} × 50% × ${Math.min(totalServiceMonths, 240)}/240`}<br>
+        + महागाई वाढ ${num('c-da', fmt(rnpsDrAmt))} (मूळ पेन्शनच्या ${retireDaPct}%)<br>
+        = एकूण ${fmt(rnpsTotalPension)}<br>
+        ॲन्युइटी ${num('c-ann', fmt(rnpsAnnuityMonthly))} = 40% निधी ${num('c-acorp', fmt(rnpsAnnuityCorpus))} × ${+(annuityRate*100).toFixed(2)}% ÷ 12<br>
+        शासन देय ${num('c-gov', fmt(rnpsGovtPays))} = एकूण ${fmt(rnpsTotalPension)} − ॲन्युइटी ${num('c-ann', fmt(rnpsAnnuityMonthly))}<br>
+        निधीतील 60% (${num(depCls, fmt(rnpsDeposit))}) शासनाकडे जमा
+      </div>` : `<div class="val">लागू नाही</div>
+      <div class="sub">10 वर्षांपेक्षा कमी सेवा असल्यास RNPS निवृत्तीवेतन मिळत नाही (परिपत्रक दि. 06.05.2026, मुद्दा 2).</div>`}
     </div>
   `;
 
@@ -731,11 +860,12 @@ function calculate() {
   }
 
   document.getElementById('recBox').innerHTML = `
-    <span class="rec-badge ${rnpsWins ? 'rnps' : 'nps'}">शिफारस केलेला पर्याय: ${winner}</span>
+    <span class="rec-badge ${rnpsWins ? 'rnps' : 'nps'}">${eligRnps ? bi(`20 वर्षांच्या उत्पन्नानुसार पुढे: ${rnpsWins ? 'RNPS' : 'NPS'}`, `Ahead on 20-year income: ${rnpsWins ? 'RNPS' : 'NPS'}`) : `शिफारस केलेला पर्याय: ${winner}`}</span>
+    ${eligRnps && npsLump > 0 ? principalNote({ base: rnpsBasicPension, da: retireDaPct, step: annualDaIncrease, annuity: npsMonthlyPension, lump: npsLump, rate: lumpInvestRate }) : ''}
     <p class="rec-basis">${basisText}</p>
-    <div class="rec-warn"><strong>⚠ RNPS चा पर्याय अंतिम आहे:</strong> RNPS चा पर्याय एकदा दिल्यानंतर तो कोणत्याही कारणास्तव बदलता येत नाही (शासन निर्णय दि. 20.09.2024). फक्त केंद्र शासनाच्या UPS कडे जाण्यासाठी एकदाच फेरविचार करता येतो, तोही 31.03.2027 पर्यंत किंवा UPS च्या मार्गदर्शक सूचनांतील निवडीची तारीख, यापैकी जी आधी असेल तोपर्यंत. RNPS चा पर्याय देण्याची अंतिम तारीख <strong>31.12.2026</strong> आहे (परिपत्रक दि. 06.05.2026). त्यामुळे सर्व बाबी समजून घेऊनच निर्णय घ्या.</div>
+    <div class="rec-warn"><strong>⚠ RNPS चा पर्याय अंतिम आहे:</strong> RNPS चा पर्याय एकदा दिल्यानंतर तो कोणत्याही कारणास्तव बदलता येत नाही (शासन निर्णय दि. 20.09.2024). RNPS चा पर्याय देण्याची अंतिम तारीख <strong>31.12.2026</strong> आहे (परिपत्रक दि. 06.05.2026). त्यामुळे सर्व बाबी समजून घेऊनच निर्णय घ्या.</div>
     <h2>आर्थिक तुलनात्मक विश्लेषण व नेमका निर्णय कसा घ्यावा? (${qsYears} वर्षे ${qsRemMonths} महिने सेवा • ${Math.min(totalServiceMonths, 240)}/240 पात्र महिने)</h2>
-    <ul class="rec-list">
+    ${!eligRnps ? '<p>तुमची सेवा 10 वर्षांपेक्षा कमी असल्याने RNPS निवृत्तीवेतन मिळणार नाही, म्हणून RNPS ची तुलना दाखवलेली नाही.</p>' : `<ul class="rec-list">
       <li><strong>RNPS मध्ये काय द्यावे लागते व काय मिळते:</strong> निवृत्तीच्या वेळी NPS निधीतील 60% रक्कम (<strong>${fmt(rnpsDeposit)}</strong>) शासनाकडे जमा करावी लागेल. उरलेल्या 40% (<strong>${fmt(rnpsAnnuityCorpus)}</strong>) ची ॲन्युइटी (<strong>${fmt(rnpsAnnuityMonthly)}/महिना</strong>) घ्यावी लागेल, पण ती RNPS निवृत्तीवेतन + महागाई वाढ यातूनच वजा होते. म्हणजे तुमचे एकूण मासिक उत्पन्न <strong>${fmt(rnpsTotalPension)}</strong> असते (त्यापैकी शासन देय <strong>${fmt(rnpsGovtPays)}</strong>).</li>
       <li><strong>अचूक पहिल्या वर्षाची मासिक उत्पन्न तुलना:</strong> NPS मधील <strong>${(lumpPct*100).toFixed(0)}% एकरकमी रक्कम (${fmt(npsLump)})</strong> जर <strong>${(lumpInvestRate*100).toFixed(1)}%</strong> व्याजदराने गुंतवली, तर त्यातून दरमहा <strong>${fmt(npsLumpMonthlyIncome)}</strong> मिळतात. त्यामध्ये <strong>${(100 - lumpPct*100).toFixed(0)}% ॲन्युइटी (${fmt(npsAnnuityCorpus)})</strong> चे <strong>${fmt(npsMonthlyPension)}</strong> मिळवल्यास NPS चे एकूण सुरुवातीचे उत्पन्न <strong>${fmt(npsCombinedYear1Income)}/महिना</strong> होते (मुद्दल अबाधित राहून). याउलट RNPS चे सुरुवातीचे पेन्शन <strong>${fmt(rnpsTotalPension)}/महिना</strong> आहे (फरक: <strong>${combinedDiffYear1 >= 0 ? '+' : ''}${fmt(combinedDiffYear1)}/महिना</strong>).</li>
       <li><strong>महागाई (DA/DR) चा दीर्घकालीन परिणाम:</strong> ${daEffectText}</li>
@@ -760,7 +890,7 @@ function calculate() {
           <li>ज्यांना वैद्यकीय आणीबाणी किंवा मुलांच्या शिक्षणासाठी/लग्नासाठी मोठ्या एकरकमी रकमेची (Liquidity) गरज भासू शकते.</li>
         </ul>
       </div>
-    </div>
+    </div>`}
   `;
 
   let fyHtml = `<table><thead><tr>
@@ -815,11 +945,16 @@ function calculate() {
       <td>${fmt(a)}</td><td>${fmt(p)}/महिना</td><td><strong>${fmt(p + li)}/महिना</strong></td><td>नाही (स्थिर उत्पन्न)</td>
     </tr>`;
   });
+  if (eligRnps) {
   compHtml += `<tr style="background:rgba(16,185,129,0.12);">
     <td><strong>RNPS (सुधारीत राष्ट्रीय निवृत्तिवेतन योजना)</strong></td><td>${fmt(finalCorpus)} (${(npsReturn*100).toFixed(0)}% परतावा गृहीत)</td><td>${fmt(rnpsLumpSum)} (60% = ${fmt(rnpsDeposit)} शासनाकडे जमा)</td>
     <td>${fmt(rnpsAnnuityCorpus)} (40%; पेन्शनमधून वजा)</td><td><strong style="color:var(--green);">${fmt(rnpsTotalPension)}/महिना</strong></td><td><strong style="color:var(--green);">${fmt(rnpsTotalPension)}/महिना</strong></td>
     <td>पूर्ण महागाई वाढ (+${annualDaIncrease}%/वर्ष, मूळ ${fmt(rnpsBasicPension)} वर)</td>
-  </tr></tbody></table>`;
+  </tr>`;
+  } else {
+    compHtml += `<tr><td><strong>RNPS</strong></td><td colspan="6">लागू नाही (10 वर्षांपेक्षा कमी सेवा)</td></tr>`;
+  }
+  compHtml += `</tbody></table>`;
   document.getElementById('viewComp').innerHTML = compHtml;
 
   const milestones = [1, 5, 10, 15, 20];
@@ -841,19 +976,66 @@ function calculate() {
     postHtml += `<tr>
       <td><strong>वर्ष ${yr} (${calYear})</strong> • DA ${daAtYr}%</td>
       <td>${fmt(npsCombinedYear1Income)}/महिना</td>
-      <td><strong style="color:var(--green);">${fmt(rnpsAtYr)}/महिना</strong></td>
-      <td class="${diffClass}">${diffSign}${fmt(diff)}/महिना</td>
+      <td>${eligRnps ? `<strong style="color:var(--green);">${fmt(rnpsAtYr)}/महिना</strong>` : 'लागू नाही'}</td>
+      <td class="${eligRnps ? diffClass : ''}">${eligRnps ? `${diffSign}${fmt(diff)}/महिना` : '—'}</td>
       <td>${fmt(finalCorpus)} <span style="color:var(--muted);font-size:0.78rem;">(जर मुद्दल वापरले नाही तर)</span></td>
     </tr>`;
   });
   postHtml += `</tbody></table>`;
   document.getElementById('viewPost').innerHTML = postHtml;
+
+  // ---- "माजी सैनिकांसाठी" tab: military pension (basic as per PPO + DR path, same Jan/Jul rule as civil DA) + civil income ----
+  const milBasic = parseFloat(document.getElementById('milBasic').value) || 0;
+  const milDaNow = parseFloat(document.getElementById('milDa').value) || 0;
+  const milDaStep = parseFloat(document.getElementById('milDaStep').value) || 0;
+  const pctTxt = v => String(Math.round(v * 10) / 10);
+  let exHtml;
+  if (!milBasic) {
+    exHtml = '<div style="color:var(--muted);">“मूळ लष्करी निवृत्तीवेतन”, “सध्याचा DA दर” व “सहामाही वाढ” (वरील कार्ड 5 मध्ये) भरल्यावर येथे लष्करी + नागरी निवृत्तीवेतनाचे एकूण उत्पन्न दिसेल.</div>';
+  } else {
+    let milDaRet = milDaNow;
+    { let yy = startY, mm = startM;
+      while (yy < endY || (yy === endY && mm <= endM)) {
+        if (!(yy === startY && mm === startM) && (mm === 1 || mm === 7)) milDaRet += milDaStep;
+        mm++; if (mm > 12) { mm = 1; yy++; }
+      } }
+    const milAnnualStep = milDaStep * 2;
+    const milAt = yr => milBasic * (1 + (milDaRet + (yr - 1) * milAnnualStep) / 100);
+    const mil1 = milAt(1);
+    const npsTotalEx = mil1 + npsCombinedYear1Income;
+    const npsSure = mil1 + npsMonthlyPension;
+    const rnpsTotalEx = mil1 + rnpsTotalPension;
+    const npsShare = npsTotalEx > 0 ? (npsSure / npsTotalEx) * 100 : 0;
+    const na = '<span style="color:var(--muted);">RNPS लागू नाही (10 वर्षांपेक्षा कमी सेवा)</span>';
+    exHtml = `<p style="margin:0 0 10px;font-size:0.93rem;color:var(--muted);">गृहीतके: मूळ लष्करी निवृत्तीवेतन ${fmt(milBasic)}, सध्याचा DA ${pctTxt(milDaNow)}%, सहामाही वाढ ${pctTxt(milDaStep)}% (वर्षाला ${pctTxt(milAnnualStep)}%). नागरी सेवा निवृत्तीच्या वेळी अंदाजे DA <strong>${pctTxt(milDaRet)}%</strong>.${milDaNow === 0 ? ' <strong>सध्याचा DA दर भरलेला नाही, 0% गृहीत धरला आहे.</strong>' : ''}</p>
+      <table><thead><tr><th>सेवानिवृत्तीनंतरचे पहिले वर्ष (मासिक)</th><th>NPS निवडल्यास</th><th>RNPS निवडल्यास</th></tr></thead><tbody>
+      <tr><td>लष्करी निवृत्तीवेतन (मूळ ${fmt(milBasic)} + DA ${pctTxt(milDaRet)}%)</td><td>${fmt(mil1)}</td><td>${fmt(mil1)}</td></tr>
+      <tr><td>नागरी सेवेचे मासिक उत्पन्न</td><td>${fmt(npsCombinedYear1Income)}</td><td>${eligRnps ? fmt(rnpsTotalPension) : na}</td></tr>
+      <tr style="font-weight:700;"><td>एकूण मासिक उत्पन्न</td><td>${fmt(npsTotalEx)}</td><td>${eligRnps ? fmt(rnpsTotalEx) : na}</td></tr>
+      <tr><td>त्यापैकी हमीचे उत्पन्न (लष्करी + ॲन्युइटी / RNPS)</td><td>${fmt(npsSure)}</td><td>${eligRnps ? fmt(rnpsTotalEx) : '—'}</td></tr>
+      <tr><td>बाजार व्याजदरावर अवलंबून (एकरकमी रकमेचे व्याज)</td><td>${fmt(npsLumpMonthlyIncome)}</td><td>—</td></tr>
+      <tr><td>हमीच्या उत्पन्नाचा वाटा</td><td>${npsShare.toFixed(0)}%</td><td>${eligRnps ? '100%' : '—'}</td></tr>
+    </tbody></table>`;
+    exHtml += `<p style="margin:12px 0 6px;"><strong>पुढील वर्षांतील एकूण मासिक उत्पन्न</strong></p>
+      <table><thead><tr><th>सेवानिवृत्तीनंतरचे वर्ष</th><th>लष्करी निवृत्तीवेतन</th><th>NPS + लष्करी</th><th>RNPS + लष्करी</th><th>फरक (RNPS − NPS)</th></tr></thead><tbody>`;
+    milestones.forEach(yr => {
+      const calYear = endY + (yr - 1);
+      const daAtYr = retireDaPct + (yr - 1) * annualDaIncrease;
+      const rnpsAtYr = rnpsBasicPension * (1 + daAtYr / 100);
+      const diff = rnpsAtYr - npsCombinedYear1Income;
+      const milY = milAt(yr);
+      exHtml += `<tr><td><strong>वर्ष ${yr} (${calYear})</strong> • DA ${pctTxt(milDaRet + (yr - 1) * milAnnualStep)}%</td><td>${fmt(milY)}</td><td>${fmt(milY + npsCombinedYear1Income)}</td><td>${eligRnps ? fmt(milY + rnpsAtYr) : '—'}</td><td class="${diff >= 0 ? 'pos' : 'neg'}">${eligRnps ? (diff >= 0 ? '+' : '') + fmt(diff) : '—'}</td></tr>`;
+    });
+    exHtml += `</tbody></table>
+      <p style="margin:8px 0 0;font-size:0.9rem;color:var(--muted);">लष्करी निवृत्तीवेतनावर तुम्ही भरलेल्या दराने DA वाढ गृहीत धरली आहे (प्रत्यक्ष DR केंद्र शासन ठरवते; OROP सुधारणा धरलेली नाही). ते दोन्ही पर्यायांना सारखेच जोडले असल्याने NPS व RNPS मधील फरक बदलत नाही; फक्त एकूण चित्र आणि हमीचा वाटा दिसतो.</p>`;
+  }
+  document.getElementById('exDynamic').innerHTML = exHtml;
 }
 
 function resetAll() {
   if (!confirm('सर्व इनपुट पुसून नवीन गणना सुरू करायची आहे का?')) return;
   ['joinDate','retireDate','startMonth','openingCorpus','pastEmpContrib','startDA','daStep',
-   'npsReturn','annuityRate','lumpPct','govtContribPct','lumpInvestRate','macpDate'
+   'npsReturn','annuityRate','lumpPct','govtContribPct','lumpInvestRate','macpDate','milBasic','milDa','milDaStep'
   ].forEach(id => { document.getElementById(id).value = ''; });
   document.getElementById('currIncMonth').value = '7';
   document.getElementById('macpIncMonth').value = '7';
@@ -866,6 +1048,7 @@ function resetAll() {
   lastMonthlyRows = [];
   switchTab('fy');
   calculate();
+  document.getElementById('lumpNote').style.display = 'none';
   document.getElementById('joinDate').focus();
 }
 
