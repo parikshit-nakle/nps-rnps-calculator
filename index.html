@@ -168,6 +168,10 @@
   .c-past { color:#6b5200; } .c-fut { color:#00707a; } .c-lump { color:#a8430a; } .c-dep { color:#7a3b12; }
   .c-acorp { color:#5a3fa0; } .c-ann { color:#0b5fb0; } .c-int { color:#96206f; }
   .c-base { color:#0f6b3f; } .c-da { color:#4a6b1d; } .c-gov { color:#b3261e; }
+  .tip-btn { font:inherit; font-size:1.1rem; font-weight:700; cursor:pointer; width:100%; padding:14px; border-radius:8px; border:0; background:#17608f; color:#fff; }
+  .tip-page { margin:0; }
+  .tip-page, .tip-page p, .tip-page li, .tip-page .rec-list, .tip-page .rec-basis { font-size:1.15rem; line-height:1.75; }
+  .tip-page h2, .tip-page h3 { font-size:1.3rem; }
 </style>
 </head>
 <body>
@@ -184,7 +188,7 @@
   </header>
 
   <div class="meta-bar">
-    <div><span class="version-pill">आवृत्ती v4.1 (अद्यतन: डिसेंबर 2026)</span></div>
+    <div><span class="version-pill">आवृत्ती v4.3 (अद्यतन: जानेवारी 2027)</span></div>
     <div><strong>अस्वीकरण (Disclaimer):</strong> हे कॅल्क्युलेटर केवळ माहिती व अंदाजासाठी आहे. अधिकृत निर्णयापूर्वी संबंधित शासन निर्णय (GR), लेखा कार्यालय व NPS/RNPS नोंदींची खात्री करा.</div>
   </div>
 
@@ -346,7 +350,8 @@
   <div class="rec-box" id="recBox"></div>
 
   <div class="tabs">
-    <div class="tab active" id="tabFy" onclick="switchTab('fy')">आर्थिक वर्षनिहाय गोषवारा</div>
+    <div class="tab active" id="tabTip" onclick="switchTab('tip')"><span class="lbl-mr">निर्णय घेण्यापूर्वी हेही पाहा</span><span class="lbl-en" translate="no">Check this before deciding</span></div>
+    <div class="tab" id="tabFy" onclick="switchTab('fy')">आर्थिक वर्षनिहाय गोषवारा</div>
     <div class="tab" id="tabMo" onclick="switchTab('mo')">महिनानिहाय सविस्तर तक्ता</div>
     <div class="tab" id="tabComp" onclick="switchTab('comp')">NPS बहु-परतावा तुलना (8% / 10% / 12%)</div>
     <div class="tab" id="tabPost" onclick="switchTab('post')">सेवानिवृत्तीनंतरची 20-वर्षीय महागाई तुलना</div>
@@ -354,7 +359,8 @@
     <div class="tab" id="tabEx" onclick="switchTab('ex')">माजी सैनिकांसाठी</div>
   </div>
 
-  <div class="table-wrap" id="viewFy"></div>
+  <div class="table-wrap" id="viewTip" style="max-height:none;"></div>
+  <div class="table-wrap hidden" id="viewFy"></div>
   <div class="table-wrap hidden" id="viewMo"></div>
   <div class="table-wrap hidden" id="viewComp"></div>
   <div class="table-wrap hidden" id="viewPost"></div>
@@ -373,7 +379,7 @@
         <li><strong>कर (Tax):</strong> लष्करी निवृत्तीवेतन व RNPS निवृत्तीवेतन दोन्ही करपात्र उत्पन्नात गणले जातात, तर NPS ची 60% एकरकमी रक्कम करमुक्त असते. RNPS मध्ये शासनाकडे जमा करावयाच्या 60% रकमेचा कर-परिणाम स्पष्ट नाही; कर सल्लागाराकडून खात्री करा.</li>
         <li><strong>कुटुंब निवृत्तीवेतन:</strong> लष्करी व RNPS ही दोन्ही निवृत्तीवेतने एकत्र मिळत असतील तर दोन्हीचे कुटुंब निवृत्तीवेतनही मिळेल असे गृहीत धरले जाते. मात्र एकापेक्षा अधिक कुटुंब निवृत्तीवेतनाबाबत अटी किंवा मर्यादा असू शकतात, म्हणून लेखी खात्री करा.</li>
         <li><strong>लष्करी सेवा गणली जात नाही:</strong> RNPS साठी फक्त ज्या महिन्यांचे अंशदान भरले आहे त्या नागरी सेवेचा कालावधी गणला जातो (शासन निर्णय दि. 20.09.2024, मुद्दा 3).</li>
-        <li><strong>पर्याय अंतिम आहे:</strong> RNPS चा पर्याय एकदा दिल्यानंतर बदलता येत नाही आणि तो देण्याची अंतिम तारीख 31.03.2027 आहे (परिपत्रक दि. 28.12.2026).</li>
+        <li><strong>पर्याय अंतिम आहे:</strong> RNPS चा पर्याय एकदा दिल्यानंतर बदलता येत नाही आणि तो देण्याची अंतिम तारीख 31.03.2027 आहे (शासन निर्णय दि. 28.12.2026).</li>
       </ol>
 
       <h3>आहरण व संवितरण अधिकारी (DDO) / कोषागाराकडून लेखी खात्री करा</h3>
@@ -559,8 +565,13 @@ function toggleMacp() {
   document.getElementById('macpFields').style.display = document.getElementById('hasMacp').checked ? 'block' : 'none';
 }
 
+function openTip() {
+  switchTab('tip');
+  document.getElementById('tabTip').scrollIntoView({ behavior: 'smooth' });
+}
+
 function switchTab(tab) {
-  ['fy','mo','comp','post','guide','ex'].forEach(t => {
+  ['tip','fy','mo','comp','post','guide','ex'].forEach(t => {
     document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('active', t === tab);
     document.getElementById('view' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
   });
@@ -612,6 +623,7 @@ function calculate() {
       <h2>तुमचा NPS विरुद्ध RNPS तुलनात्मक अहवाल तयार करण्यासाठी वरील रकाने भरा</h2>
       <p style="margin:0;color:#32495f;font-size:0.95rem;">रुजू दिनांक, सेवानिवृत्ती दिनांक, गणना सुरू करण्याचा महिना, वेतन स्तर, टप्पा, महागाई भत्ता व अपेक्षित परतावा दर भरल्यानंतर येथे संपूर्ण विश्लेषण दिसेल. कर्मचारी हिस्सा कसा पहावा यासाठी खालील <strong>"NPS कर्मचारी हिस्सा कसा पहावा?"</strong> टॅब पहा.</p>
     `;
+    document.getElementById('viewTip').innerHTML = '<div style="padding:18px;color:var(--muted);">कृपया वरील सेवा व वेतन तपशील भरा.</div>';
     document.getElementById('viewFy').innerHTML = '<div style="padding:18px;color:var(--muted);">कृपया वरील सेवा व वेतन तपशील भरा.</div>';
     document.getElementById('viewMo').innerHTML = '<div style="padding:18px;color:var(--muted);">कृपया वरील सेवा व वेतन तपशील भरा.</div>';
     document.getElementById('viewComp').innerHTML = '<div style="padding:18px;color:var(--muted);">कृपया वरील सेवा व वेतन तपशील भरा.</div>';
@@ -861,9 +873,13 @@ function calculate() {
 
   document.getElementById('recBox').innerHTML = `
     <span class="rec-badge ${rnpsWins ? 'rnps' : 'nps'}">${eligRnps ? bi(`20 वर्षांच्या उत्पन्नानुसार पुढे: ${rnpsWins ? 'RNPS' : 'NPS'}`, `Ahead on 20-year income: ${rnpsWins ? 'RNPS' : 'NPS'}`) : `शिफारस केलेला पर्याय: ${winner}`}</span>
+    <div class="rec-warn"><strong>⚠ RNPS चा पर्याय अंतिम आहे:</strong> RNPS चा पर्याय एकदा दिल्यानंतर तो कोणत्याही कारणास्तव बदलता येत नाही (शासन निर्णय दि. 20.09.2024). RNPS चा पर्याय देण्याची अंतिम तारीख <strong>31.03.2027</strong> आहे (शासन निर्णय दि. 28.12.2026). त्यामुळे सर्व बाबी समजून घेऊनच निर्णय घ्या.</div>
+    <button type="button" class="tip-btn" onclick="openTip()">${bi('निर्णय घेण्यापूर्वी हेही पाहा', 'Check this before deciding')} →</button>
+  `;
+
+  document.getElementById('viewTip').innerHTML = `<div class="rec-box tip-page">
     ${eligRnps && npsLump > 0 ? principalNote({ base: rnpsBasicPension, da: retireDaPct, step: annualDaIncrease, annuity: npsMonthlyPension, lump: npsLump, rate: lumpInvestRate }) : ''}
     <p class="rec-basis">${basisText}</p>
-    <div class="rec-warn"><strong>⚠ RNPS चा पर्याय अंतिम आहे:</strong> RNPS चा पर्याय एकदा दिल्यानंतर तो कोणत्याही कारणास्तव बदलता येत नाही (शासन निर्णय दि. 20.09.2024). RNPS चा पर्याय देण्याची अंतिम तारीख <strong>31.03.2027</strong> आहे (परिपत्रक दि. 28.12.2026). त्यामुळे सर्व बाबी समजून घेऊनच निर्णय घ्या.</div>
     <h2>आर्थिक तुलनात्मक विश्लेषण व नेमका निर्णय कसा घ्यावा? (${qsYears} वर्षे ${qsRemMonths} महिने सेवा • ${Math.min(totalServiceMonths, 240)}/240 पात्र महिने)</h2>
     ${!eligRnps ? '<p>तुमची सेवा 10 वर्षांपेक्षा कमी असल्याने RNPS निवृत्तीवेतन मिळणार नाही, म्हणून RNPS ची तुलना दाखवलेली नाही.</p>' : `<ul class="rec-list">
       <li><strong>RNPS मध्ये काय द्यावे लागते व काय मिळते:</strong> निवृत्तीच्या वेळी NPS निधीतील 60% रक्कम (<strong>${fmt(rnpsDeposit)}</strong>) शासनाकडे जमा करावी लागेल. उरलेल्या 40% (<strong>${fmt(rnpsAnnuityCorpus)}</strong>) ची ॲन्युइटी (<strong>${fmt(rnpsAnnuityMonthly)}/महिना</strong>) घ्यावी लागेल, पण ती RNPS निवृत्तीवेतन + महागाई वाढ यातूनच वजा होते. म्हणजे तुमचे एकूण मासिक उत्पन्न <strong>${fmt(rnpsTotalPension)}</strong> असते (त्यापैकी शासन देय <strong>${fmt(rnpsGovtPays)}</strong>).</li>
@@ -891,7 +907,7 @@ function calculate() {
         </ul>
       </div>
     </div>`}
-  `;
+  </div>`;
 
   let fyHtml = `<table><thead><tr>
     <th>आर्थिक वर्ष</th><th>महिने</th><th>वेतन स्तर</th><th>मूळ वेतन श्रेणी (₹)</th><th>महागाई भत्ता %</th>
@@ -1046,7 +1062,7 @@ function resetAll() {
   populateCells('currLevel', 'currCell', 0);
   populateCells('macpLevel', 'macpCell', 0);
   lastMonthlyRows = [];
-  switchTab('fy');
+  switchTab('tip');
   calculate();
   document.getElementById('lumpNote').style.display = 'none';
   document.getElementById('joinDate').focus();
